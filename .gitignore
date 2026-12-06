@@ -9,6 +9,7 @@ dbt_cloud.yml
 dbt_cloud.yaml
 .user.yml
 .env
+.env.dbt-mcp
 
 # Raw data — loaded to Snowflake via scripts/load_to_snowflake.py
 data/
@@ -26,5 +27,6 @@ dbt_internal_packages/
 # IDE
 .vscode/
 
-# Claude Code
-.claude/
+# Claude Code — settings.json, skills/ and hooks/ are shared and committed;
+# only personal overrides are ignored.
+.claude/settings.local.json
