@@ -2,7 +2,8 @@
 -- its dedup window function would be recomputed three times per run.
 {{
   config(
-    materialized='table'
+    materialized='table',
+    tags=['example']
   )
 }}
 

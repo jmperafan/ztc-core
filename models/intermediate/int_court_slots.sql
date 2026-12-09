@@ -9,7 +9,7 @@
 WITH
 
 int_court_usage AS (
-    SELECT * FROM {{ ref('int_court_usage') }}
+    SELECT * FROM --{{ ref('int_court_usage') }}
 ),
 
 int_court_date_spine AS (
