@@ -117,3 +117,21 @@ dbt-jobs-as-code import-jobs --account-id 70437463654961 -p 70437463665591 --inc
 
 What this does not manage: environments, credentials, connections and permissions. The
 environment a job points at has to exist first. Those would be the Terraform provider.
+
+## Working with an AI coding agent
+
+[`AGENTS.md`](AGENTS.md) is the project briefing for Claude Code, or any other
+AGENTS.md-aware tool: the rules that always apply, and where the rest of the
+conventions live. It's backed by:
+
+- **Skills** (`.claude/skills/`) — scaffold a new model or walk the jobs.yml
+  workflow without re-deriving this repo's conventions from scratch.
+- **Hooks** (`.claude/settings.json`) — block an unscoped warehouse build, a
+  `--no-verify` commit, a force-push, or a direct `dbt-jobs-as-code sync`;
+  lint touched SQL on save; run the fast local check gate before the agent
+  hands back control.
+- **MCP** (`.mcp.json`) — the [dbt MCP server](https://github.com/dbt-labs/dbt-mcp)
+  gives the agent real lineage, model metadata and Semantic Layer lookups
+  instead of guessing from file names. Needs `uv` and a local
+  `.env.dbt-mcp` (copy [`.env.dbt-mcp.example`](.env.dbt-mcp.example) and
+  fill in your own values).
